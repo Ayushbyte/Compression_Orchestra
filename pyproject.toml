@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cacf"
+version = "0.1.0"
+description = "Content-Aware Compression Framework — lossless archival orchestration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "CACF Research" }]
+dependencies = [
+    "click>=8.1",
+    "zstandard>=0.22",
+    "brotli>=1.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+xxhash = ["xxhash>=3.4"]
+
+[project.scripts]
+cacf = "cacf.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cacf*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
